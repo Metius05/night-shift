@@ -24,6 +24,12 @@ python -m http.server 8080
 
 Материалы для публикации в RuStore — описания, иконка, скриншоты, политика конфиденциальности и пошаговая памятка — лежат в [`store/PUBLISHING.md`](store/PUBLISHING.md).
 
+Публичные адреса проекта:
+
+- страница: <https://metius05.github.io/night-shift/>
+- политика конфиденциальности: <https://metius05.github.io/night-shift/privacy.html>
+- исходный код: <https://github.com/Metius05/night-shift>
+
 ## Пять историй
 
 | № | История | Сложность | Решений | Финалов | Время |
@@ -78,6 +84,7 @@ last-session/
     night-shift-2.0.2.apk     подписанный release-APK
   preview/                    скриншоты старта, библиотеки историй, сюжетного экрана, решения, голосования, финала и досье
   store/                      материалы для RuStore: иконка, скриншоты 1080×1920, тексты, политика, памятка
+  docs/                       публичная страница и политика конфиденциальности (GitHub Pages)
   android/                    исходник Android-оболочки (WebView)
 ```
 
