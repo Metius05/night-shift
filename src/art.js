@@ -3,6 +3,16 @@
    ============================================================ */
 let ART_SEQ = 0;
 
+function artEscape(value) {
+  return String(value).replace(/[&<>"']/g, function (ch) {
+    if (ch === '&') return '&amp;';
+    if (ch === '<') return '&lt;';
+    if (ch === '>') return '&gt;';
+    if (ch === '"') return '&quot;';
+    return '&#39;';
+  });
+}
+
 function artUid() {
   ART_SEQ += 1;
   return 'ls' + ART_SEQ;
@@ -67,7 +77,7 @@ function artStudio(label) {
   const id = artUid();
   const rnd = artRand(1977);
   return (
-    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
       '<defs>' +
         '<linearGradient id="' + id + '-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2033"/><stop offset=".62" stop-color="#091725"/><stop offset="1" stop-color="#040a12"/></linearGradient>' +
         '<linearGradient id="' + id + '-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2a44"/><stop offset=".68" stop-color="#0a1e33"/><stop offset="1" stop-color="#071421"/></linearGradient>' +
@@ -169,7 +179,7 @@ function artConsole(label) {
     bars += '<rect x="' + x.toFixed(1) + '" y="' + (160 - h).toFixed(1) + '" width="8" height="' + h.toFixed(1) + '" rx="2" fill="' + (i % 4 === 0 ? '#f2b45f' : '#5bb9ad') + '" opacity="' + (0.3 + (i % 5) * 0.1).toFixed(2) + '"/>';
   }
   return (
-    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
       '<defs>' +
         '<linearGradient id="' + id + '-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1c2e"/><stop offset="1" stop-color="#050c14"/></linearGradient>' +
         '<linearGradient id="' + id + '-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2842"/><stop offset="1" stop-color="#071725"/></linearGradient>' +
@@ -232,7 +242,7 @@ function artConsole(label) {
 function artReel(label) {
   const id = artUid();
   return (
-    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
       '<defs>' +
         '<linearGradient id="' + id + '-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1712"/><stop offset=".58" stop-color="#0d0f11"/><stop offset="1" stop-color="#05080c"/></linearGradient>' +
         '<radialGradient id="' + id + '-lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc978" stop-opacity=".8"/><stop offset=".5" stop-color="#f0a54a" stop-opacity=".24"/><stop offset="1" stop-color="#f0a54a" stop-opacity="0"/></radialGradient>' +
@@ -313,7 +323,7 @@ function artSignal(label) {
     prev = bit;
   }
   return (
-    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
       '<defs>' +
         '<linearGradient id="' + id + '-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a25"/><stop offset=".55" stop-color="#06121c"/><stop offset="1" stop-color="#040b12"/></linearGradient>' +
         '<linearGradient id="' + id + '-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2632"/><stop offset="1" stop-color="#06151e"/></linearGradient>' +
@@ -367,7 +377,7 @@ function artBunker(label) {
     tubes += '<g class="art-pulse" style="animation-delay:' + (i * 0.4).toFixed(1) + 's"><rect x="' + x + '" y="146" width="22" height="54" rx="9" fill="#e2a64d" opacity=".13"/><rect x="' + (x + 4) + '" y="140" width="14" height="64" rx="7" fill="#1a2228" stroke="#7a6a4c" stroke-width="1.2"/><rect x="' + (x + 7) + '" y="157" width="8" height="36" rx="4" fill="#ffb75e" opacity=".84"/><rect x="' + (x + 5) + '" y="202" width="12" height="8" rx="2" fill="#5d4f38"/></g>';
   }
   return (
-    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
       '<defs>' +
         '<linearGradient id="' + id + '-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141c1d"/><stop offset=".55" stop-color="#0c1417"/><stop offset="1" stop-color="#050a0c"/></linearGradient>' +
         '<linearGradient id="' + id + '-door" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35484d"/><stop offset=".55" stop-color="#1c2a2e"/><stop offset="1" stop-color="#0c1417"/></linearGradient>' +
@@ -435,7 +445,7 @@ function artTower(label) {
     windows += '<rect x="' + bx + '" y="' + by + '" width="5" height="7" rx=".5" fill="#f6c170" opacity="' + (0.22 + rnd() * 0.62).toFixed(2) + '"/>';
   }
   return (
-    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+    '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
       '<defs>' +
         '<linearGradient id="' + id + '-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030b16"/><stop offset=".46" stop-color="#0a2036"/><stop offset=".76" stop-color="#1b3a4d"/><stop offset=".9" stop-color="#6a4a30"/><stop offset="1" stop-color="#1b1e20"/></linearGradient>' +
         '<radialGradient id="' + id + '-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6c47f" stop-opacity=".3"/><stop offset=".55" stop-color="#f6c47f" stop-opacity=".08"/><stop offset="1" stop-color="#f6c47f" stop-opacity="0"/></radialGradient>' +
@@ -505,7 +515,7 @@ function artDesk(label) {
         '<text x="-58" y="-31.5" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#0c1824">0' + (i + 1) + '</text>' +
       '</g>';
   }
-  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
     '<defs>' +
       '<linearGradient id="' + id + '-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2a"/><stop offset=".55" stop-color="#081420"/><stop offset="1" stop-color="#040a11"/></linearGradient>' +
       '<linearGradient id="' + id + '-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2942"/><stop offset=".7" stop-color="#0a1d31"/><stop offset="1" stop-color="#071421"/></linearGradient>' +
@@ -564,7 +574,7 @@ function artHotel(label) {
     const x = 248 + i * 21;
     keys += '<circle cx="' + x + '" cy="99" r="4" fill="none" stroke="#e4b56f" stroke-width="1.6"/><path d="M' + x + ' 103 V 122 M' + x + ' 114 H ' + (x + 6) + ' M' + x + ' 119 H ' + (x + 5) + '" stroke="#e4b56f" stroke-width="1.6" stroke-linecap="round"/>';
   }
-  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
     '<defs>' +
       '<linearGradient id="' + id + '-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182522"/><stop offset=".6" stop-color="#0d1717"/><stop offset="1" stop-color="#070b0d"/></linearGradient>' +
       '<linearGradient id="' + id + '-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2a46"/><stop offset=".65" stop-color="#173b59"/><stop offset="1" stop-color="#0b1c2d"/></linearGradient>' +
@@ -641,7 +651,7 @@ function artTheatre(label) {
       '<path d="M-13 -7 H 12 M-13 -1 H 14 M-13 5 H 4" stroke="#8e7d65" stroke-width="1.2" opacity=".65"/>' +
     '</g>';
   });
-  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
     '<defs>' +
       '<linearGradient id="' + id + '-stage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b10"/><stop offset=".62" stop-color="#0b080d"/><stop offset="1" stop-color="#040507"/></linearGradient>' +
       '<linearGradient id="' + id + '-curtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a0c12"/><stop offset=".35" stop-color="#7d1d24"/><stop offset=".68" stop-color="#521017"/><stop offset="1" stop-color="#25070b"/></linearGradient>' +
@@ -699,7 +709,7 @@ function artTrain(label) {
     const r = (0.6 + rnd() * 1.5).toFixed(1);
     flakes += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#e9f4ff" opacity="' + (0.28 + rnd() * 0.5).toFixed(2) + '"/>';
   }
-  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
     '<defs>' +
       '<linearGradient id="' + id + '-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152430"/><stop offset=".6" stop-color="#0b141c"/><stop offset="1" stop-color="#05090d"/></linearGradient>' +
       '<linearGradient id="' + id + '-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06182c"/><stop offset=".68" stop-color="#0d2d4b"/><stop offset="1" stop-color="#152d3f"/></linearGradient>' +
@@ -779,7 +789,7 @@ function artTrain(label) {
 function artObservatory(label) {
   const id = artUid();
   const rnd = artRand(1964);
-  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
+  return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + artEscape(label) + '">' +
     '<defs>' +
       '<linearGradient id="' + id + '-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020712"/><stop offset=".48" stop-color="#081a30"/><stop offset=".8" stop-color="#15334a"/><stop offset="1" stop-color="#1c2a33"/></linearGradient>' +
       '<linearGradient id="' + id + '-dome" x1=".2" y1=".1" x2=".8" y2="1"><stop offset="0" stop-color="#4b7478"/><stop offset=".45" stop-color="#284b52"/><stop offset="1" stop-color="#112830"/></linearGradient>' +

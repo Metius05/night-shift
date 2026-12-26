@@ -180,6 +180,7 @@ h1,h2,h3,p{margin-top:0;}
   font:600 13.5px/1.3 var(--sans);text-decoration:underline;text-decoration-color:rgba(242,180,95,.35);text-underline-offset:4px;
 }
 .link-btn:hover{color:#fff;text-decoration-color:var(--amber);}
+.link-btn:disabled{opacity:.5;cursor:default;}
 
 /* ============================================================
    Стартовый экран
@@ -277,6 +278,10 @@ h1,h2,h3,p{margin-top:0;}
 .story-card__actions .icon{color:var(--amber);}
 
 .stories-intro{font-family:var(--serif);font-size:16px;line-height:1.55;color:#cbd3dc;margin:0 0 14px;}
+.stories-sync{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);}
+.stories-sync__state{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:12px;line-height:1.45;color:var(--muted);}
+.stories-sync__state::before{content:"";flex:none;width:6px;height:6px;margin-top:5px;border-radius:50%;background:var(--amber);opacity:.65;}
+.stories-sync .link-btn{flex:none;font-size:12px;padding:4px 2px;}
 .story-list{display:grid;gap:10px;}
 .story-option{
   appearance:none;-webkit-appearance:none;display:block;width:100%;text-align:left;cursor:pointer;

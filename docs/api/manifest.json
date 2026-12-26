@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "stories": [
+    {
+      "id": "blue-scarf",
+      "title": "Дело о синем шарфе",
+      "version": 1,
+      "order": 10,
+      "url": "stories/blue-scarf.json"
+    },
+    {
+      "id": "premiere",
+      "title": "Премьера без финала",
+      "version": 1,
+      "order": 20,
+      "url": "stories/premiere.json"
+    },
+    {
+      "id": "midnight-ticket",
+      "title": "Билет до полуночи",
+      "version": 1,
+      "order": 30,
+      "url": "stories/midnight-ticket.json"
+    },
+    {
+      "id": "last-session",
+      "title": "Последний сеанс",
+      "version": 1,
+      "order": 40,
+      "url": "stories/last-session.json"
+    },
+    {
+      "id": "observatory",
+      "title": "Тень в обсерватории",
+      "version": 1,
+      "order": 50,
+      "url": "stories/observatory.json"
+    }
+  ]
+}

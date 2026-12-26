@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve('last-session');
@@ -18,7 +18,7 @@ function headerStart(source, title) {
   return source.lastIndexOf('/* ============================================================', idx);
 }
 
-const storiesStart = headerStart(js, 'СЮЖЕТ');
+const storiesStart = headerStart(js, 'БИБЛИОТЕКА ДЕЛ');
 const artStart = headerStart(js, 'ИЛЛЮСТРАЦИИ:');
 const audioStart = headerStart(js, 'ЗВУК:');
 const appStart = headerStart(js, 'ИНТЕРФЕЙС ИГРЫ');

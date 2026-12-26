@@ -40,6 +40,18 @@ function pluralRu(n, forms) {
   return forms[2];
 }
 
+function storyCountText(count) {
+  return count + ' ' + pluralRu(count, ['история', 'истории', 'историй']);
+}
+
+function storyCountUpper(count) {
+  return count + ' ' + pluralRu(count, ['ИСТОРИЯ', 'ИСТОРИИ', 'ИСТОРИЙ']);
+}
+
+function detectiveStoriesText(count) {
+  return count + ' ' + pluralRu(count, ['детективная история', 'детективные истории', 'детективных историй']);
+}
+
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, function (ch) {
     if (ch === '&') return '&amp;';
@@ -120,7 +132,11 @@ function readSave() {
   const storyId = saved.version === 1 ? 'last-session' : saved.storyId;
   const saveStory = STORIES.filter(function (story) { return story.id === storyId; })[0];
   if (!saveStory) return null;
-  const chapter = clampInt(saved.chapter, 0, saveStory.chapters.length - 1, -1);
+  let chapter = -1;
+  if (saved.chapterId) {
+    chapter = saveStory.chapters.findIndex(function (ch) { return ch.id === saved.chapterId; });
+  }
+  if (chapter < 0) chapter = clampInt(saved.chapter, 0, saveStory.chapters.length - 1, -1);
   if (chapter < 0) return null;
   let phase = saved.phase === 'decision' || saved.phase === 'outcome' ? saved.phase : 'story';
   const setupRaw = saved.setup || {};
@@ -156,6 +172,8 @@ function saveActiveGame() {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       version: 2,
       storyId: STORY.id,
+      storyVersion: STORY.version || 1,
+      chapterId: STORY.chapters[state.chapter] ? STORY.chapters[state.chapter].id : null,
       setup: state.setup,
       chapter: state.chapter,
       phase: state.phase,
@@ -184,20 +202,21 @@ function renderTopbar() {
     actions += '<button type="button" class="icon-btn icon-btn--case' + (state.proof > 0 ? ' has-notes' : '') + '" id="caseBtn" data-action="open-case" aria-label="Материалы дела: улик ' + state.proof + ' из ' + STORY.maxProof + ', доверие ' + state.trust + ' из ' + STORY.maxTrust + '" title="Материалы дела">' + icon('folder') + badge + '</button>';
     actions += '<button type="button" class="icon-btn" id="menuBtn" data-action="open-menu" aria-label="Меню" title="Меню">' + icon('menu') + '</button>';
   }
-  let freqFull = '5 ИСТОРИЙ · 5 УРОВНЕЙ';
-  let freqShort = '5 ИСТОРИЙ';
+  const total = STORIES.length;
+  let freqFull = storyCountUpper(total) + ' · 5 УРОВНЕЙ';
+  let freqShort = storyCountUpper(total);
   if (state.view === 'game') {
-    freqFull = 'ДЕЛО ' + STORY.number + '/5 · ' + String(STORY.difficultyLabel || '').toUpperCase();
-    freqShort = 'ДЕЛО ' + STORY.number + '/5';
+    freqFull = 'ДЕЛО ' + STORY.number + '/' + total + ' · ' + String(STORY.difficultyLabel || '').toUpperCase();
+    freqShort = 'ДЕЛО ' + STORY.number + '/' + total;
   } else if (state.view === 'ending') {
-    freqFull = 'ДЕЛО ' + STORY.number + '/5 · ФИНАЛ';
-    freqShort = 'ДЕЛО ' + STORY.number + '/5';
+    freqFull = 'ДЕЛО ' + STORY.number + '/' + total + ' · ФИНАЛ';
+    freqShort = 'ДЕЛО ' + STORY.number + '/' + total;
   }
   const bar = $('topbar');
   if (!bar) return;
   bar.innerHTML =
     '<div class="topbar-inner">' +
-      '<div class="brand" aria-label="' + SERIES.title + ' — 5 детективных историй">' +
+      '<div class="brand" aria-label="' + SERIES.title + ' — ' + detectiveStoriesText(total) + '">' +
         '<svg class="brand-wave" viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.2a11.5 11.5 0 1 0 6.3 17.4A9.6 9.6 0 0 1 20.5 5.2z" fill="currentColor"/><circle cx="22.5" cy="10" r="1.6" fill="currentColor"/></svg>' +
         '<span class="brand-text"><span class="brand-name">НОЧНАЯ СМЕНА</span><span class="brand-freq"><span class="brand-freq-full">' + freqFull + '</span><span class="brand-freq-short">' + freqShort + '</span></span></span>' +
       '</div>' +
@@ -262,15 +281,15 @@ function renderStart() {
   appScreen.innerHTML =
     '<section class="start">' +
       '<figure class="hero-frame">' +
-        renderArt('desk', 'Ночной стол с пятью папками дел') +
-        '<figcaption class="hero-stamp">5 историй · 5 уровней сложности</figcaption>' +
+        renderArt('desk', 'Ночной стол с папками дел') +
+        '<figcaption class="hero-stamp">' + storyCountText(STORIES.length) + ' · 5 уровней сложности</figcaption>' +
       '</figure>' +
       '<div class="start-head">' +
         '<div class="eyebrow">Детективная антология для компании</div>' +
         '<h1 class="hero-title"><span class="t1">Ночная</span><span class="t2">смена</span></h1>' +
-        '<p class="start-lead">Пять историй — пять уровней сложности. От уютной пропажи в горном отеле до экспертного дела с двойным дном. Выберите дело по силам, соберите команду и раскройте его за один вечер.</p>' +
+        '<p class="start-lead">В игре ' + storyCountText(STORIES.length) + ' — пять уровней сложности. От уютной пропажи в горном отеле до экспертного дела с двойным дном. Встроенные истории работают офлайн, новые можно загрузить из сети. Выберите дело по силам, соберите команду и раскройте его за один вечер.</p>' +
         '<ul class="fact-row" aria-label="Коротко об игре">' +
-          '<li>5 историй</li><li>5 уровней</li><li>1 телефон</li><li>без интернета</li>' +
+          '<li>' + storyCountText(STORIES.length) + '</li><li>5 уровней</li><li>1 телефон</li><li>играется офлайн</li>' +
         '</ul>' +
       '</div>' +
       continueHTML +
@@ -327,7 +346,7 @@ function renderStart() {
         '</div>' +
         '<p class="setup-meta" id="setupMeta"></p>' +
         '<button type="button" class="btn btn--primary btn--block setup-start" id="startBtn" data-action="start"><span id="startBtnLabel">Начать расследование</span>' + icon('arrow', 'btn__arrow') + '</button>' +
-        '<p class="setup-hint" id="setupHint">До 8 команд. Если вас больше — объединитесь. Один телефон на всех, интернет не нужен.</p>' +
+        '<p class="setup-hint" id="setupHint">До 8 команд. Если вас больше — объединитесь. Один телефон на всех. Интернет нужен только для новых историй.</p>' +
       '</section>' +
       '<div class="start-foot">' +
         '<button type="button" class="link-btn" data-action="open-rules">Как играть</button>' +
@@ -373,8 +392,8 @@ function updateStartUI() {
     hint.textContent = solo
       ? 'Один игрок, один телефон. Прогресс сохраняется автоматически.'
       : (isTeams
-        ? 'До 8 команд. Если вас больше — объединитесь. Один телефон на всех, интернет не нужен.'
-        : 'До 8 игроков. Телефон передаём по очереди. Один телефон на всех, интернет не нужен.');
+        ? 'До 8 команд. Если вас больше — объединитесь. Один телефон на всех. Интернет нужен только для новых историй.'
+        : 'До 8 игроков. Телефон передаём по очереди. Один телефон на всех. Интернет нужен только для новых историй.');
   }
 
   const save = readSave();
@@ -1035,8 +1054,8 @@ function finishFinal(optionId, voteInfo) {
     votes: voteInfo || null,
     final: true
   });
-  state.ending = computeEnding(state, optionId);
   state.finalChoice = optionId;
+  state.ending = computeEnding(state, optionId);
   state.view = 'ending';
   state.phase = 'ending';
   pendingChoice = null;
@@ -1303,7 +1322,7 @@ function rulesHTML() {
         '<div class="modal-top"><span class="kicker">Памятка</span><button type="button" class="close-btn" data-action="sheet-close" aria-label="Закрыть правила" data-autofocus>' + icon('close') + '</button></div>' +
         '<h2 class="modal-title" id="sheetTitle">Как играть</h2>' +
         '<ol class="rules-list">' +
-          '<li><strong>Пять историй — пять уровней.</strong> От «Разминки» до «Эксперта»: чем выше уровень, тем больше решений, финалов и скрытых деталей. Историю можно выбрать на старте.</li>' +
+          '<li><strong>Пять уровней сложности.</strong> От «Разминки» до «Эксперта»: чем выше уровень, тем больше решений, финалов и скрытых деталей. Историю можно выбрать на старте.</li>' +
           '<li><strong>Один телефон на всех.</strong> Читайте историю вслух — она разбита на части.</li>' +
           '<li><strong>После каждой части — решение.</strong> Обсудите варианты. В режиме команд телефон по очереди передают каждой команде, в режиме «каждый за себя» — каждому игроку. Голос каждого скрыт до итога.</li>' +
           '<li><strong>Большинство побеждает.</strong> При ничьей решающий голос — за первой командой (или первым игроком).</li>' +
@@ -1313,6 +1332,67 @@ function rulesHTML() {
         '<div class="modal-actions"><button type="button" class="btn btn--primary" data-action="sheet-close">Понятно</button></div>' +
       '</section>' +
     '</div>';
+}
+
+function storySyncStatusText() {
+  const status = getStoryLibraryStatus();
+  if (status.status === 'checking') return 'Проверяем обновления…';
+  if (status.status === 'offline') return 'Нет сети. Доступны встроенные и сохранённые истории.';
+  if (status.status === 'error') return 'Не удалось проверить обновления. Доступны сохранённые истории.';
+  if (status.status === 'updated') {
+    const parts = [];
+    if (status.added.length) parts.push('добавлено: ' + status.added.length);
+    if (status.updated.length) parts.push('обновлено: ' + status.updated.length);
+    let text = 'Библиотека обновлена' + (parts.length ? ' (' + parts.join(', ') + ')' : '');
+    if (status.failed.length) text += '. Не загружено: ' + status.failed.length;
+    return text + '.';
+  }
+  if (status.status === 'ready') return 'Обновлений нет. Загруженные истории доступны офлайн.';
+  return 'Новые истории можно загрузить из сети и сохранить для офлайна.';
+}
+
+function storySyncHTML() {
+  const status = getStoryLibraryStatus();
+  const busy = status.status === 'checking';
+  return '<div class="stories-sync">' +
+    '<p class="stories-sync__state" aria-live="polite">' + escapeHTML(storySyncStatusText()) + '</p>' +
+    '<button type="button" class="link-btn" data-action="refresh-stories"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Проверяем…' : 'Проверить обновления') + '</button>' +
+  '</div>';
+}
+
+function handleStoryLibraryResult(result, manual) {
+  const changed = !!(result && ((result.added && result.added.length) || (result.updated && result.updated.length)));
+  if (changed && state.view === 'start') {
+    setCurrentStory(state.setup.storyId);
+    renderAll({ keepScroll: true, focus: false });
+  }
+  if (sheetMode === 'stories') renderSheet();
+  if (manual) {
+    if (result.status === 'updated') {
+      const added = result.added.length;
+      const updated = result.updated.length;
+      if (added && !updated) showToast('Загружено новых историй: ' + added);
+      else if (updated && !added) showToast('Обновлено историй: ' + updated);
+      else showToast('Библиотека обновлена');
+    } else if (result.status === 'ready') {
+      showToast('Обновлений нет');
+    } else if (result.status === 'offline') {
+      showToast('Нет сети — доступны сохранённые истории');
+    } else {
+      showToast('Не удалось проверить обновления');
+    }
+  } else if (changed && state.view === 'start') {
+    showToast('Библиотека обновлена');
+  }
+}
+
+function triggerStoryRefresh(manual) {
+  if (getStoryLibraryStatus().status === 'checking') return;
+  const promise = refreshStoryLibrary();
+  if (sheetMode === 'stories') renderSheet();
+  promise.then(function (result) {
+    handleStoryLibraryResult(result, manual);
+  });
 }
 
 function storiesHTML() {
@@ -1331,11 +1411,12 @@ function storiesHTML() {
     '<div class="layer-inner layer-inner--sheet">' +
       '<section class="drawer" role="dialog" aria-modal="true" aria-labelledby="storiesTitle">' +
         '<header class="drawer-head">' +
-          '<div><span class="kicker">5 историй · 5 уровней</span><h2 class="drawer-title" id="storiesTitle">Библиотека дел</h2></div>' +
+          '<div><span class="kicker">' + storyCountText(STORIES.length) + ' · 5 уровней</span><h2 class="drawer-title" id="storiesTitle">Библиотека дел</h2></div>' +
           '<button type="button" class="close-btn" data-action="sheet-close" aria-label="Закрыть библиотеку дел" data-autofocus>' + icon('close') + '</button>' +
         '</header>' +
         '<div class="drawer-body">' +
           '<p class="stories-intro">Сложность растёт от «Разминки» до «Эксперта». В каждой истории свои решения, улики, финалы и полное досье в конце.</p>' +
+          storySyncHTML() +
           '<div class="story-list">' + cards + '</div>' +
         '</div>' +
       '</section>' +
@@ -1537,6 +1618,9 @@ function handleAction(action, el) {
     case 'open-stories':
       if (state.view === 'start') openSheet('stories');
       break;
+    case 'refresh-stories':
+      triggerStoryRefresh(true);
+      break;
     case 'select-story':
       chooseStory(el.dataset.story);
       break;
@@ -1714,3 +1798,4 @@ document.addEventListener('visibilitychange', function () {
 });
 
 renderAll({ scroll: false, focus: false });
+triggerStoryRefresh(false);
