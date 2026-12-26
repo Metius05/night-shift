@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Ночная смена">
+  <rect width="108" height="108" fill="#07111f"/>
+  <path d="M52,26 A26,26 0 1,0 82,68 A22,22 0 1,1 52,26 Z" fill="#F2B45F"/>
+  <path d="M69,32 L72,40 L80,43 L72,46 L69,54 L66,46 L58,43 L66,40 Z" fill="#FFE0A6"/>
+</svg>
